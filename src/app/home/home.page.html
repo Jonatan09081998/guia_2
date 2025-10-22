@@ -1,20 +1,63 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Estudiantes</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <!-- Formulario -->
+  <div style="margin-bottom: 16px;">
+    <input 
+      type="text" 
+      placeholder="Nombre" 
+      [(ngModel)]="newStudent.name" 
+      style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; margin-bottom: 8px;">
+    <input 
+      type="number" 
+      placeholder="Edad" 
+      [(ngModel)]="newStudent.age" 
+      style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; margin-bottom: 8px;">
+  </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <button 
+    (click)="saveStudent()" 
+    style="width: 100%; padding: 12px; background-color: #3880ff; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; margin-bottom: 8px;">
+    {{ editingId ? 'Actualizar Estudiante' : 'Agregar Estudiante' }}
+  </button>
+
+  <button 
+    *ngIf="editingId" 
+    (click)="cancelEdit()" 
+    style="width: 100%; padding: 12px; background-color: #f4f4f4; color: #333; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; cursor: pointer; margin-bottom: 16px;">
+    Cancelar
+  </button>
+
+  <!-- Lista -->
+  <div style="margin-top: 16px;">
+    <div *ngFor="let student of students$ | async" style="padding: 12px; border-bottom: 1px solid #eee; display: flex; align-items: center; justify-content: space-between;">
+      <div>
+        <h3 style="margin: 0; font-size: 18px;">{{ student.name }}</h3>
+        <p style="margin: 4px 0 0; font-size: 14px; color: #666;">Edad: {{ student.age }}</p>
+      </div>
+      <div>
+        <!-- Botón Editar -->
+        <button 
+          (click)="editStudent(student)"
+          style="padding: 4px 8px; background-color: #3880ff; color: white; border: none; border-radius: 4px; font-size: 14px; cursor: pointer; margin-right: 8px;">
+          ✏️ Editar
+        </button>
+        <!-- Botón Eliminar -->
+        <button 
+          (click)="deleteStudent(student.id)"
+          style="padding: 4px 8px; background-color: #eb445a; color: white; border: none; border-radius: 4px; font-size: 14px; cursor: pointer;">
+          🗑️ Eliminar
+        </button>
+      </div>
+    </div>
   </div>
 </ion-content>

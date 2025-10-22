@@ -25,3 +25,39 @@
 #container a {
   text-decoration: none;
 }
+/* Ajusta la separación de los elementos */
+ion-item {
+  --padding-end: 10px;
+  --inner-padding-end: 0;
+}
+
+/* Asegura que los botones se vean bien */
+ion-button[slot="end"] {
+  margin-left: 8px;
+  --border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Íconos más grandes y visibles */
+ion-icon {
+  font-size: 22px;
+}
+
+/* Opcional: mejora el aspecto general */
+ion-list {
+  margin-top: 15px;
+}
+
+ion-label h2 {
+  font-weight: bold;
+  color: #000;
+}
+
+ion-label p {
+  color: #444;
+  margin-top: 4px;
+}
